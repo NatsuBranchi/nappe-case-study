@@ -2,6 +2,8 @@
 
 A fictional cosmetics storefront where a pastry-case metaphor introduces four products through distinct short reveal scenes.
 
+[Home page](index.html) · [Example product page](pistachio.html) · [Browser checks](QA.md)
+
 ## Preview
 
 ![Desktop preview of the concept](evidence/preview-1440.jpg)
@@ -26,5 +28,5 @@ Each of the four products gets one readable page and one reveal rather than a si
 
 No checkout, payment, stock or fulfillment integration.
 
-This is a portfolio concept, not a client commission or a production service. This is a runtime review copy. Creative direction, interaction decisions and evaluation are documented here; the implementation is AI-assisted.
+I set the visual direction and evaluated the interactions. AI-assisted implementation. This fictional concept is a local demo, not a client commission or a deployed service.
 Asset provenance and redistribution should be reviewed before making this copy public. The repository does not grant blanket rights to bundled third-party components.
