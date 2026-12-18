@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title">NAPPÉ — Four cosmetics shaped like pastries</title>
+<meta name="description" data-i18n-content="description" content="NAPPÉ is a concept beauty line: a face cream, a lip gloss, a perfume and a blush, each shaped like a pastry and glazed like the real thing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NAPPÉ">
+<meta property="og:title" content="NAPPÉ — Four cosmetics shaped like pastries">
+<meta property="og:description" content="NAPPÉ is a concept beauty line: a face cream, a lip gloss, a perfume and a blush, each shaped like a pastry and glazed like the real thing.">
+<meta name="theme-color" content="#1d0f11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%234a2228%27/%3E%3Ctext x=%2716%27 y=%2725%27 font-family=%27Georgia,serif%27 font-weight=%27800%27 font-size=%2724%27 text-anchor=%27middle%27 fill=%27%23e9a7b0%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-moda-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/v5/hero.webp" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="assets/v5/hero-m.webp" as="image" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="css/v5.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/v5.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#collection" data-i18n="skip">Skip to the collection</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="NAPPÉ, back to the top">NAPPÉ</a>
+  <nav aria-label="Main" data-i18n-label="nav">
+    <a href="#collection" data-i18n="nav.collection">The collection</a>
+    <a class="pn" href="#pistachio">Pistachio</a>
+    <a class="pn" href="#raspberry">Raspberry</a>
+    <a class="pn" href="#caramel">Caramel</a>
+    <a class="pn" href="#confetto">Confetto</a>
+    <a class="shop" href="#shop" data-i18n="nav.shop">Bag</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="it" lang="it">IT</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1 · hero: the name in relief on a glazed wall; once, the glaze runs over the letters -->
+  <section class="hero" data-tone="dark" aria-labelledby="hero-title">
+    <div class="frame">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/v5/hero-m.webp" width="720" height="1280">
+        <img class="still" src="assets/v5/hero.webp" width="1920" height="1088" alt="NAPPÉ in raised pink glaze on a raspberry-brown wall; the four products stand on the glazed ledge in front of it" data-i18n-alt="hero.alt">
+      </picture>
+      <video class="clip" muted playsinline preload="auto" aria-hidden="true" data-src="assets/v5/hero.mp4" data-landscape></video>
+    </div>
+    <h1 id="hero-title" class="sr-only">NAPPÉ</h1>
+    <div class="hero-copy">
+      <p class="lede" data-i18n="hero.lede">Four cosmetics shaped like pastries, glazed like the real thing.</p>
+      <a class="cta" href="#collection" data-i18n="hero.cta">See the collection</a>
+    </div>
+  </section>
+
+  <!-- 2 · the collection: the pastry box, open; each product is a link -->
+  <section id="collection" class="collection" data-wait="3000" data-tone="light" aria-labelledby="collection-title" tabindex="-1">
+    <h2 id="collection-title" class="sec-title" data-i18n="collection.title">The collection</h2>
+    <div class="box">
+      <img src="assets/v5/collection.webp" width="1920" height="1088" loading="lazy" alt="The four NAPPÉ products on pink tissue in an open pastry box, the lid behind them stamped NAPPÉ in gold foil" data-i18n-alt="collection.alt">
+      <video class="clip" muted playsinline preload="none" aria-hidden="true" data-src="assets/v5/collection.mp4"></video>
+      <ol class="picks">
+        <li style="--x: 24%"><a href="#pistachio"><span class="n">N°1</span> Pistachio <span class="k" data-i18n="k1">Face cream</span></a></li>
+        <li style="--x: 41%"><a href="#raspberry"><span class="n">N°2</span> Raspberry <span class="k" data-i18n="k2">Lip gloss</span></a></li>
+        <li style="--x: 58.3%"><a href="#caramel"><span class="n">N°3</span> Caramel <span class="k">Eau de parfum</span></a></li>
+        <li style="--x: 75.5%"><a href="#confetto"><span class="n">N°4</span> Confetto <span class="k" data-i18n="k4">Compact blush</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3-6 · one scene per product, each with its own single movement -->
+  <section id="pistachio" class="pdt" data-tone="dark" data-side="left" aria-labelledby="t-pistachio" tabindex="-1">
+    <div class="scene"><div class="frame">
+      <img class="still" src="assets/v5/pistachio.webp" width="1920" height="1088" loading="lazy" alt="The Pistachio face cream jar, shaped like a pistachio macaron, on top of a tower of three plain macarons, on a sage-green set" data-i18n-alt="pistachio.alt">
+      <video class="clip" muted playsinline preload="none" aria-hidden="true" data-src="assets/v5/pistachio.mp4"></video>
+    </div></div>
+    <div class="copy">
+      <h2 id="t-pistachio" class="name">Pistachio</h2>
+      <p class="kind">N°1 · <span data-i18n="k1">Face cream</span></p>
+      <p class="text" data-i18n="pistachio.text">Dense in the jar, it whips like a ganache and melts into a light veil on the skin.</p>
+      <ul class="tags"><li data-i18n="pistachio.t1">Whipped texture, never heavy</li><li data-i18n="pistachio.t2">Inspired by pistachio green</li><li data-i18n="pistachio.t3">Scooped with fingertips, like pastry cream</li></ul>
+      <a class="cta" href="pistachio.html"><span data-i18n="open">Open</span> Pistachio</a>
+    </div>
+  </section>
+
+  <section id="raspberry" class="pdt" data-tone="dark" data-side="right" aria-labelledby="t-raspberry" tabindex="-1">
+    <div class="scene"><div class="frame">
+      <img class="still" src="assets/v5/raspberry.webp" width="1920" height="1088" loading="lazy" alt="The Raspberry lip gloss, a clear bottle with a charlotte cap topped by a raspberry, standing on a small raspberry-glazed tart in a band of light" data-i18n-alt="raspberry.alt">
+      <video class="clip" muted playsinline preload="none" aria-hidden="true" data-src="assets/v5/raspberry.mp4"></video>
+    </div></div>
+    <div class="copy">
+      <h2 id="t-raspberry" class="name">Raspberry</h2>
+      <p class="kind">N°2 · <span data-i18n="k2">Lip gloss</span></p>
+      <p class="text" data-i18n="raspberry.text">A glossy ribbon that glides like warm glaze and sets into full colour.</p>
+      <ul class="tags"><li data-i18n="raspberry.t1">Mirror finish</li><li data-i18n="raspberry.t2">The deep red of raspberry</li><li data-i18n="raspberry.t3">Soft applicator, one stroke</li></ul>
+      <a class="cta" href="raspberry.html"><span data-i18n="open">Open</span> Raspberry</a>
+    </div>
+  </section>
+
+  <section id="caramel" class="pdt" data-tone="dark" data-side="left" aria-labelledby="t-caramel" tabindex="-1">
+    <div class="scene"><div class="frame">
+      <img class="still" src="assets/v5/caramel.webp" width="1920" height="1088" loading="lazy" alt="The Caramel eau de parfum, a fluted amber bottle shaped like a kugelhopf, on an amber glass cake stand, its glass cloche lifted away" data-i18n-alt="caramel.alt">
+      <video class="clip" muted playsinline preload="none" aria-hidden="true" data-src="assets/v5/caramel.mp4"></video>
+    </div></div>
+    <div class="copy">
+      <h2 id="t-caramel" class="name">Caramel</h2>
+      <p class="kind">N°3 · Eau de parfum</p>
+      <p class="text" data-i18n="caramel.text">An amber mist of cooked sugar and clouds of cotton candy that stays warm on the skin.</p>
+      <ul class="tags"><li data-i18n="caramel.t1">Caramel and cotton-candy notes</li><li data-i18n="caramel.t2">Amber, enveloping</li><li data-i18n="caramel.t3">A cloud, then a memory</li></ul>
+      <a class="cta" href="caramel.html"><span data-i18n="open">Open</span> Caramel</a>
+    </div>
+  </section>
+
+  <section id="confetto" class="pdt" data-tone="light" data-side="top" aria-labelledby="t-confetto" tabindex="-1">
+    <div class="scene"><div class="frame">
+      <img class="still" src="assets/v5/confetto.webp" width="1920" height="1088" loading="lazy" alt="The Confetto compact blush, open, its gold lid with a pearl flower raised on the left, next to a heap of pastel sugared almonds" data-i18n-alt="confetto.alt">
+      <video class="clip" muted playsinline preload="none" aria-hidden="true" data-src="assets/v5/confetto.mp4"></video>
+    </div></div>
+    <div class="copy">
+      <h2 id="t-confetto" class="name">Confetto</h2>
+      <p class="kind">N°4 · <span data-i18n="k4">Compact blush</span></p>
+      <p class="text" data-i18n="confetto.text">A pink powder that settles like icing sugar and leaves the colour of sugared almonds on the cheeks.</p>
+      <ul class="tags"><li data-i18n="confetto.t1">Weightless powder</li><li data-i18n="confetto.t2">Sugared-almond pink</li><li data-i18n="confetto.t3">Blends with a touch</li></ul>
+      <a class="cta" href="confetto.html"><span data-i18n="open">Open</span> Confetto</a>
+    </div>
+  </section>
+
+  <!-- 7 · finale: a light ending; the demo bag, clearly not a shop -->
+  <section id="shop" class="finale" data-tone="light" aria-labelledby="shop-title" tabindex="-1">
+    <h2 id="shop-title" class="fin-title" data-i18n="shop.title">Four pastries to wear</h2>
+    <img class="fin-img" src="assets/v5/finale.webp" width="1920" height="1088" loading="lazy" alt="The four NAPPÉ products in a row on a long cream-glazed ledge, in soft daylight" data-i18n-alt="finale.alt">
+    <ol class="shelf">
+      <li data-k="pistachio"><a href="pistachio.html">Pistachio</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
+      <li data-k="raspberry"><a href="raspberry.html">Raspberry</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
+      <li data-k="caramel"><a href="caramel.html">Caramel</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
+      <li data-k="confetto"><a href="confetto.html">Confetto</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
+    </ol>
+    <p class="bag-line"><span class="bag-count" role="status" data-i18n="bag.empty">Your bag is empty</span> <span class="demo" data-i18n="demo">Demo bag: NAPPÉ is a concept, nothing is sold.</span></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="f-mark">NAPPÉ</p>
+  <p data-i18n="foot.concept">A concept beauty line. Products and sets are 3D renders made from AI-generated designs. Nothing is for sale.</p>
+  <p><a href="#top" data-i18n="foot.top">Back to the top</a></p>
+</footer>
+</body>
+</html>
