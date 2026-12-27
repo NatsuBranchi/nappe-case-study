@@ -28,5 +28,7 @@ Each of the four products gets one readable page and one reveal rather than a si
 
 No checkout, payment, stock or fulfillment integration.
 
-I set the visual direction and evaluated the interactions. AI-assisted implementation. This fictional concept is a local demo, not a client commission or a deployed service.
+The brand is invented. I chose its character, its light and the gesture that reveals it, and built it with Claude Code.
 Asset provenance and redistribution should be reviewed before making this copy public. The repository does not grant blanket rights to bundled third-party components.
+
+One of four sites in the Cinematic Website Workflow project. The others: [Serra Alba](https://github.com/NatsuBranchi/serra-alba-case-study), [Kasumi](https://github.com/NatsuBranchi/kasumi-case-study), [Armet](https://github.com/NatsuBranchi/armet-case-study).
