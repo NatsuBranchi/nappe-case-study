@@ -29,6 +29,12 @@ Each of the four products gets one readable page and one reveal rather than a si
 No checkout, payment, stock or fulfillment integration.
 
 The brand is invented. I chose its character, its light and the gesture that reveals it, and built it with Claude Code.
-Asset provenance and redistribution should be reviewed before making this copy public. The repository does not grant blanket rights to bundled third-party components.
+## Where the pictures come from
+
+Products and ingredients were generated on my own computer with Z-Image-Turbo and cut out with BiRefNet (MIT); the moving scenes use Wan 2.2 and renders made in Blender. Z-Image-Turbo and Wan 2.2 are released under Apache-2.0. Font licences are next to the fonts, in `assets/fonts`.
 
 One of four sites in the Cinematic Website Workflow project. The others: [Serra Alba](https://github.com/NatsuBranchi/serra-alba-case-study), [Kasumi](https://github.com/NatsuBranchi/kasumi-case-study), [Armet](https://github.com/NatsuBranchi/armet-case-study).
+
+## Rights
+
+The code and texts are mine, shown here to be read. No open licence is granted; third-party parts keep their own.
