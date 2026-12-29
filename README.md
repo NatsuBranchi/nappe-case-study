@@ -37,6 +37,6 @@ The tests open every page and check that no file is missing, nothing is requeste
 
 I chose the brand's character, the light and the way each product opens, and built the site with Claude Code. Stills and films were rendered in Blender on my own computer. The first drawings of three of the products came from Z-Image-Turbo (Apache-2.0) and were cut out with BiRefNet (MIT).
 
-NAPPÉ is one of four sites in my Cinematic Website Workflow. The other three are private and I can show them on request.
+NAPPÉ is one of four sites in my Cinematic Website Workflow. The other three are private.
 
-Code: [MIT](LICENSE). Name, texts, pictures and films: all rights reserved. Fonts: SIL Open Font License, with their licences in `assets/fonts`.
+Code: [MIT](LICENSE). Pictures, texts and fonts have different terms: see [ASSETS.md](ASSETS.md).
