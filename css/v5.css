@@ -108,7 +108,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .shelf a { font: 700 26px/1 var(--display); font-variation-settings: "opsz" 36; text-decoration: none; }
 .shelf a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .add { min-height: 44px; padding: 0 18px; border: 1px solid rgb(29 15 17 / .35); border-radius: 22px; font: 500 14px/1 var(--ui); }
-.add[aria-pressed="true"] { background: var(--cacao); color: var(--crema); border-color: var(--cacao); }
+.add.in { background: var(--cacao); color: var(--crema); border-color: var(--cacao); }
+html:not(.js) .add { display: none; }
+/* the bag, once something is in it */
+.bag { max-width: 760px; margin: 48px auto 0; padding: 0 var(--pad); list-style: none; }
+.bag li { display: grid; grid-template-columns: 88px 1fr auto auto; align-items: center; gap: 12px 20px; padding: 12px 0; border-top: 1px solid rgb(29 15 17 / .2); }
+.bag li:last-child { border-bottom: 1px solid rgb(29 15 17 / .2); }
+.bag img { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; }
+.bag p { margin: 0; }
+.bag p a { display: block; font: 700 26px/1.1 var(--display); font-variation-settings: "opsz" 36; text-decoration: none; }
+.bag p a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.qty { display: flex; align-items: center; border: 1px solid rgb(29 15 17 / .35); border-radius: 22px; font: 500 16px/1 var(--ui); }
+.qty button { width: 44px; height: 44px; font-size: 20px; }
+.qty button[aria-disabled] { opacity: .35; cursor: default; }
+.qty b { min-width: 1.4em; text-align: center; font-weight: 600; }
+.bag [data-act="remove"], .bag-empty { min-height: 44px; padding: 0 4px; font: 500 14px/1 var(--ui); text-decoration: underline; text-underline-offset: 5px; }
+.bag-empty { margin-top: 12px; }
 .bag-line { margin: 0; padding: 40px var(--pad) 72px; text-align: center; font: 400 17px/1.5 var(--display); }
 .demo { display: block; opacity: .75; }
 
@@ -131,7 +146,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pp-wide .tags { margin-bottom: 34px; }
 .pp-wide .add { border-color: rgb(246 235 227 / .45); }
 .pp-wide .add:hover { border-color: var(--panna); }
-.pp-wide .add[aria-pressed="true"] { background: var(--panna); color: var(--cacao); border-color: var(--panna); }
+.pp-wide .add.in { background: var(--panna); color: var(--cacao); border-color: var(--panna); }
 .pp-wide .buy a { color: inherit; }
 
 .foot { padding: 48px var(--pad) 40px; background: var(--cacao); color: var(--panna); font: 400 16px/1.6 var(--display); display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: baseline; }
@@ -160,6 +175,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .picks a { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgb(29 15 17 / .15); border-radius: 0; font-size: 28px; }
   .picks .k { margin-left: auto; }
   .fin-title { margin-bottom: 0; }
+  .bag li { grid-template-columns: 64px 1fr auto; }
+  .bag img { width: 64px; height: 64px; }
+  .bag p { grid-column: 2 / -1; }
+  .bag .qty { grid-column: 2; justify-self: start; }
   .shelf { grid-template-columns: 1fr 1fr; gap: 24px 0; margin-top: 16px; }
   .foot { grid-template-columns: 1fr; gap: 16px; }
   .pnav { flex-direction: column-reverse; align-items: flex-start; gap: 4px; }

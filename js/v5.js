@@ -23,19 +23,23 @@
     'confetto.alt': 'Il blush compatto Confetto, aperto, con il coperchio dorato e il fiore di perle alzato a sinistra, accanto a un mucchio di confetti color pastello',
     'shop.title': 'Quattro dolci da indossare',
     'finale.alt': 'I quattro prodotti NAPPÉ in fila su una lunga mensola glassata color crema, nella luce del giorno',
-    'add': 'Aggiungi', 'added': 'Nella borsa', 'bag.empty': 'La tua borsa è vuota', 'bag.one': '1 prodotto nella borsa', 'bag.n': '{n} prodotti nella borsa',
+    'add': 'Aggiungi', 'less': 'Uno in meno', 'more': 'Uno in più', 'remove': 'Rimuovi', 'clear': 'Svuota la borsa', 'foot.portfolio': 'Torna al portfolio', 'bag.empty': 'La tua borsa è vuota', 'bag.one': '1 prodotto nella borsa', 'bag.n': '{n} prodotti nella borsa',
     'demo': 'Borsa dimostrativa: NAPPÉ è un concept, non si vende nulla.',
     'foot.concept': 'Una linea beauty concept. Prodotti e set sono render 3D costruiti su design generati con IA. Non si vende nulla.', 'foot.top': 'Torna su',
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lang = localStorage.getItem('nappe-lang') || (navigator.language || 'en').slice(0, 2);
+  /* storage can be refused (private window, blocked data): the site then remembers only until the page closes */
+  const mem = {}, store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] ?? null; } }, set(k, v) { mem[k] = v; try { localStorage.setItem(k, v); } catch (e) {} } };
+  const asked = new URLSearchParams(location.search).get('lang');
+  let lang = asked || store.get('nappe-lang') || (navigator.language || 'en').slice(0, 2);
   if (lang !== 'it') lang = 'en';
+  if (asked) store.set('nappe-lang', lang);
   const EN = {};
   document.querySelectorAll('[data-i18n]').forEach(e => { EN[e.dataset.i18n] = e.textContent; });
   document.querySelectorAll('[data-i18n-alt]').forEach(e => { EN[e.dataset.i18nAlt] = e.alt; });
   document.querySelectorAll('[data-i18n-label]').forEach(e => { EN[e.dataset.i18nLabel] = e.getAttribute('aria-label'); });
   EN.description = document.querySelector('meta[name=description]').content; EN.title = document.title;
-  Object.assign(EN, { added: 'In your bag', 'bag.one': '1 product in your bag', 'bag.n': '{n} products in your bag' });
+  Object.assign(EN, { less: 'One less', more: 'One more', remove: 'Remove', 'bag.one': '1 product in your bag', 'bag.n': '{n} products in your bag' });
   const extra = document.getElementById('it'); if (extra) Object.assign(IT, JSON.parse(extra.textContent));
   const t = key => (lang === 'it' ? IT[key] : EN[key]) ?? EN[key];
 
@@ -60,7 +64,7 @@
     bagUI();
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
-    lang = b.dataset.lang; localStorage.setItem('nappe-lang', lang); applyLang();
+    lang = b.dataset.lang; store.set('nappe-lang', lang); applyLang();
   }));
 
   /* a clip plays once and holds its last frame (= the still). Reduced motion, a narrow screen where data-min says so,
@@ -108,22 +112,55 @@
   };
   addEventListener('scroll', ink, { passive: true }); addEventListener('resize', ink);
 
-  /* demo bag: a list kept in this browser, nothing is sent anywhere */
-  let bag = []; try { bag = JSON.parse(localStorage.getItem('nappe-bag') || '[]'); } catch (e) {}
-  const shop = document.querySelector('.top .shop');
+  /* demo bag: product and quantity, kept in this browser. Nothing is sent, priced or sold. */
+  const KEYS = ['pistachio', 'raspberry', 'caramel', 'confetto'], KIND = { pistachio: 'k1', raspberry: 'k2', confetto: 'k4' }, MAX = 9;
+  const name = k => k[0].toUpperCase() + k.slice(1);
+  function readBag() {
+    let b; try { b = JSON.parse(store.get('nappe-bag')); } catch (e) {}
+    if (Array.isArray(b)) b = Object.fromEntries(b.map(k => [k, 1])); /* the first version kept a plain list */
+    return Object.fromEntries(KEYS.map(k => [k, Math.min(MAX, Math.floor(Number(b?.[k])) || 0)]).filter(([, n]) => n > 0));
+  }
+  let bag = readBag();
+  const shop = document.querySelector('.top .shop'), list = document.getElementById('bag'), empty = document.querySelector('.bag-empty');
+  function setQty(k, n) {
+    bag = readBag(); n = typeof n === 'function' ? n(bag[k] || 0) : n;
+    if (n > 0) bag[k] = Math.min(MAX, n); else delete bag[k];
+    store.set('nappe-bag', JSON.stringify(bag)); bagUI();
+  }
+  function row(k) {
+    const li = document.createElement('li'); li.dataset.k = k;
+    const img = document.createElement('img'); Object.assign(img, { src: `assets/v5/${k}-close.webp`, alt: '', width: 88, height: 88 });
+    const p = document.createElement('p'), a = document.createElement('a'), kind = document.createElement('span');
+    a.href = `${k}.html`; a.textContent = name(k); kind.textContent = KIND[k] ? t(KIND[k]) : 'Eau de parfum'; p.append(a, kind);
+    const btn = (act, text, label, off) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.act = act; b.textContent = text; b.setAttribute('aria-label', `${label}: ${name(k)}`); if (off) b.setAttribute('aria-disabled', 'true'); return b; };
+    const q = document.createElement('div'), n = document.createElement('b'); q.className = 'qty'; n.textContent = bag[k];
+    q.append(btn('less', '−', t('less'), bag[k] === 1), n, btn('more', '+', t('more'), bag[k] === MAX));
+    li.append(img, p, q, btn('remove', t('remove'), t('remove')));
+    return li;
+  }
   function bagUI() {
     document.querySelectorAll('.add').forEach(b => {
-      const k = b.closest('[data-k]').dataset.k, on = bag.includes(k);
-      b.setAttribute('aria-pressed', String(on)); b.textContent = on ? t('added') : t('add');
+      const k = b.closest('[data-k]').dataset.k, n = bag[k];
+      b.classList.toggle('in', !!n); b.textContent = t('add') + (n ? ` · ${n}` : ''); b.setAttribute('aria-label', `${t('add')}: ${name(k)}`);
     });
-    const n = bag.length;
+    const n = Object.values(bag).reduce((x, y) => x + y, 0);
     const bc = document.querySelector('.bag-count'); if (bc) bc.textContent = n === 0 ? t('bag.empty') : n === 1 ? t('bag.one') : t('bag.n').replace('{n}', n);
     if (shop) shop.textContent = t('nav.shop') + (n ? ` (${n})` : '');
+    if (list) { list.replaceChildren(...Object.keys(bag).map(row)); list.hidden = empty.hidden = !n; }
   }
-  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => {
-    const k = b.closest('[data-k]').dataset.k;
-    bag = bag.includes(k) ? bag.filter(x => x !== k) : [...bag, k];
-    localStorage.setItem('nappe-bag', JSON.stringify(bag)); bagUI();
-  }));
+  document.querySelectorAll('.add').forEach(b => b.addEventListener('click', () => setQty(b.closest('[data-k]').dataset.k, n => n + 1)));
+  if (list) {
+    list.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled')) return;
+      const k = b.closest('li').dataset.k, act = b.dataset.act;
+      setQty(k, n => act === 'more' ? n + 1 : act === 'less' ? n - 1 : 0);
+      /* the rows are drawn again: focus returns to the same control, or to the section once its row is gone */
+      (list.querySelector(`[data-k="${k}"] [data-act="${act}"]`) || document.getElementById('shop')).focus({ preventScroll: true });
+    });
+    empty.addEventListener('click', () => { bag = {}; store.set('nappe-bag', '{}'); bagUI(); document.getElementById('shop').focus({ preventScroll: true }); });
+  }
+  /* another tab, or the Back button, may have changed the bag */
+  addEventListener('storage', () => { bag = readBag(); bagUI(); });
+  addEventListener('pageshow', e => { if (e.persisted) { bag = readBag(); bagUI(); } });
   applyLang(); ink();
 })();

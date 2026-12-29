@@ -132,12 +132,13 @@
     <h2 id="shop-title" class="fin-title" data-i18n="shop.title">Four pastries to wear</h2>
     <img class="fin-img" src="assets/v5/finale.webp" width="1920" height="1088" loading="lazy" alt="The four NAPPÉ products in a row on a long cream-glazed ledge, in soft daylight" data-i18n-alt="finale.alt">
     <ol class="shelf">
-      <li data-k="pistachio"><a href="pistachio.html">Pistachio</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
-      <li data-k="raspberry"><a href="raspberry.html">Raspberry</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
-      <li data-k="caramel"><a href="caramel.html">Caramel</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
-      <li data-k="confetto"><a href="confetto.html">Confetto</a><button type="button" class="add" aria-pressed="false" data-i18n="add">Add to bag</button></li>
+      <li data-k="pistachio"><a href="pistachio.html">Pistachio</a><button type="button" class="add" data-i18n="add">Add to bag</button></li>
+      <li data-k="raspberry"><a href="raspberry.html">Raspberry</a><button type="button" class="add" data-i18n="add">Add to bag</button></li>
+      <li data-k="caramel"><a href="caramel.html">Caramel</a><button type="button" class="add" data-i18n="add">Add to bag</button></li>
+      <li data-k="confetto"><a href="confetto.html">Confetto</a><button type="button" class="add" data-i18n="add">Add to bag</button></li>
     </ol>
-    <p class="bag-line"><span class="bag-count" role="status" data-i18n="bag.empty">Your bag is empty</span> <span class="demo" data-i18n="demo">Demo bag: NAPPÉ is a concept, nothing is sold.</span></p>
+    <ul class="bag" id="bag" aria-label="Bag" data-i18n-label="nav.shop" hidden></ul>
+    <p class="bag-line"><span class="bag-count" role="status" data-i18n="bag.empty">Your bag is empty</span> <span class="demo" data-i18n="demo">Demo bag: NAPPÉ is a concept, nothing is sold.</span> <button type="button" class="bag-empty" data-i18n="clear" hidden>Empty the bag</button></p>
   </section>
 </main>
 
